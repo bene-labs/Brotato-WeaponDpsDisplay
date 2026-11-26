@@ -25,6 +25,9 @@ func set_item(item_data: ItemParentData, player_index: int, item_count: = 1) -> 
 		var line: EffectLine = effect_line.instance()
 		_effect.add_child(line)
 		
+		if base_dps == 0:
+			return
+		
 		var a = get_signed_col_a(dps, base_dps)
 		var difference_str = ("+" if dps > base_dps else "") + \
 				str(stepify((dps - base_dps) / base_dps * 100, 0.01))
